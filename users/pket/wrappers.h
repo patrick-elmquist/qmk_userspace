@@ -11,6 +11,14 @@
 #define ________________COLEMAK_R2_5_______________ KC_M,    HOME_N,  HOME_E,  HOME_I,  HOME_O
 #define ________________COLEMAK_R3_5_______________ KC_K,    KC_H,    KC_COMM, KC_DOT,  KC_SLSH
 
+#define ________________COLEMAK_2_L1_5_____________ KC_Q,    KC_W,    KC_F,    KC_P,    KC_B
+#define ________________COLEMAK_2_L2_5_____________ KC_A,    KC_R,    KC_S,    KC_T,    KC_G
+#define ________________COLEMAK_2_L3_5_____________ HOME_Z,  HOME_X,  HOME_C,  HOME_D,  KC_V
+
+#define ________________COLEMAK_2_R1_5_____________ KC_J,    KC_L,    KC_U,    KC_Y,    KC_SCLN
+#define ________________COLEMAK_2_R2_5_____________ KC_M,    KC_N,    KC_E,    KC_I,    KC_O
+#define ________________COLEMAK_2_R3_5_____________ KC_K,    HOME_H,  HOME_CM, HOME_DT, HOME_SL
+
 #define ________________GALLIUM_L1_5_______________ KC_B,    KC_L,    KC_D,    KC_C,    KC_V
 #define ________________GALLIUM_L2_5_______________ KC_N,    KC_R,    KC_T,    KC_S,    KC_G
 #define ________________GALLIUM_L3_5_______________ KC_Q,    KC_X,    KC_M,    KC_W,    KC_Z
@@ -94,7 +102,7 @@
 #define ___THUMB_LEFT___ SYSTEM, LOW_SPC
 #define ___THUMB_RIGHT__ RAI_ESC, NAV_BSP
 
-#define _______THUMB_LEFT________ TEAMS,   SYSTEM, LOW_SPC
+#define _______THUMB_LEFT________ _______, SYSTEM, LOW_SPC
 #define _______THUMB_RIGHT_______ RAI_ENT, NAV_BSP, KC_COLN
 
 #define _______THUMB_LEFT_2______ SYS_REP, LOW_SPC, KC_ESC

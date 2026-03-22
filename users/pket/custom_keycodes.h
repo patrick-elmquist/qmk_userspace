@@ -64,22 +64,26 @@ enum custom_keycodes {
 #define HOME_S LGUI_T(KC_S)
 #define HOME_T LSFT_T(KC_T)
 
+#define HOME_Z LCTL_T(KC_Z)
+#define HOME_X LALT_T(KC_X)
+#define HOME_C LGUI_T(KC_C)
+#define HOME_D LSFT_T(KC_D)
+
 // Right-hand home row mods
 #define HOME_N RSFT_T(KC_N)
 #define HOME_E RGUI_T(KC_E)
 #define HOME_I LALT_T(KC_I)
 #define HOME_O RCTL_T(KC_O)
 
+#define HOME_H RSFT_T(KC_H)
+#define HOME_CM RGUI_T(KC_COMM)
+#define HOME_DT LALT_T(KC_DOT)
+#define HOME_SL RCTL_T(KC_SLSH)
+
 #define OSM_CTL OSM(MOD_LCTL)
 #define OSM_ALT OSM(MOD_LALT)
 #define OSM_GUI OSM(MOD_LGUI)
 #define OSM_SFT OSM(MOD_LSFT)
-
-// Left-hand home row mods Canary
-#define CNRY_C LCTL_T(KC_C)
-
-// Right-hand home row mods Canary
-#define CNRY_A RCTL_T(KC_A)
 
 #define DFL_COL DF(_COLEMAK)
 #define DFL_QWE DF(_QWERTY)

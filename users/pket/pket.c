@@ -41,18 +41,24 @@ bool terminate_case_modes(uint16_t keycode, const keyrecord_t *record) {
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case HOME_R:
+        case HOME_X:
         case HOME_I:
+        case HOME_DT:
             return TAPPING_TERM + RING_EXTRA;
-        case CNRY_C:
-        case CNRY_A:
         case HOME_A:
         case HOME_O:
+        case HOME_Z:
+        case HOME_SL:
             return TAPPING_TERM + PINKY_EXTRA;
         case HOME_S:
         case HOME_E:
+        case HOME_CM:
+        case HOME_C:
             return TAPPING_TERM + LONG_EXTRA;
         case HOME_T:
         case HOME_N:
+        case HOME_D:
+        case HOME_H:
             return TAPPING_TERM + INDEX_EXTRA;
         case LOW_SPC:
             return TAPPING_TERM + THUMB_EXTRA;
@@ -85,8 +91,14 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
         case HOME_E:
         case HOME_I:
         case HOME_O:
-        case CNRY_C:
-        case CNRY_A:
+        case HOME_Z:
+        case HOME_X:
+        case HOME_C:
+        case HOME_D:
+        case HOME_H:
+        case HOME_CM:
+        case HOME_DT:
+        case HOME_SL:
         case RAI_ENT:
         case LOW_SPC:
             return 0;
@@ -107,8 +119,14 @@ bool get_hold_on_other_key_press(uint16_t keycode, keyrecord_t *record) {
                 case HOME_E:
                 case HOME_I:
                 case HOME_O:
-                case CNRY_C:
-                case CNRY_A:
+                case HOME_Z:
+                case HOME_X:
+                case HOME_C:
+                case HOME_D:
+                case HOME_H:
+                case HOME_CM:
+                case HOME_DT:
+                case HOME_SL:
                     // Do not force the mod-tap key press to be handled as a modifier
                     // if any other key was pressed while the mod-tap key is held down.
                     return false;
@@ -145,6 +163,8 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record,
         switch (keycode) {
             case HOME_T:
             case HOME_N:
+            case HOME_D:
+            case HOME_H:
               return 0;  // Short timeout on these keys.
 
             default:

@@ -27,7 +27,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     [_COLEMAK] = LAYOUT_wrapper(
             ________________COLEMAK_L1_5_______________,     ________________COLEMAK_R1_5_______________,
             ________________COLEMAK_L2_5_______________,     ________________COLEMAK_R2_5_______________,
-      KC_Q, ________________COLEMAK_L3_5_______________,     ________________COLEMAK_R3_5_______________, KC_SCLN,
+     TEAMS, ________________COLEMAK_L3_5_______________,     ________________COLEMAK_R3_5_______________, KC_SCLN,
                               _______THUMB_LEFT________,     _______THUMB_RIGHT_______
     ),
 

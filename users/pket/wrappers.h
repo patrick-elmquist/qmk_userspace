@@ -43,7 +43,7 @@
 #define ________________GRAPHITE_R2_5______________ KC_Y,    KC_H,    KC_A,    KC_E,    KC_I
 #define ________________GRAPHITE_R3_5______________ KC_K,    KC_P,    KC_COMM, KC_DOT,  KC_SLSH
 
-#define ________________GRALMAK_L1_5_______________ KC_B,    KC_L,    KC_D,    KC_W,    KC_Q
+#define ________________GRALMAK_L1_5_______________ KC_Q,    KC_L,    KC_D,    KC_W,    KC_B
 #define ________________GRALMAK_L2_5_______________ KC_N,    KC_R,    KC_T,    KC_S,    KC_G
 #define ________________GRALMAK_L3_5_______________ KC_Z,    KC_X,    KC_M,    KC_C,    KC_V
 

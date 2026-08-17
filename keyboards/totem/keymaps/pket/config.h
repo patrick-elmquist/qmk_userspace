@@ -2,6 +2,7 @@
 
 #define MASTER_LEFT
 
+#define CHORDAL_HOLD
 #define PERMISSIVE_HOLD
 #define HOLD_ON_OTHER_KEY_PRESS
 #define QUICK_TAP_TERM_PER_KEY

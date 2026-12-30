@@ -2,10 +2,6 @@
 #include "print.h"
 #include "features/swapper.h"
 
-uint8_t mod_state;
-
-static bool delkey_registered;
-
 bool sw_win_active = false;
 bool sw_app_active = false;
 
@@ -176,6 +172,57 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record,
     return 0;  // Disable Flow Tap.
 }
 
+// macOS US layout: Opt+A = å, Opt+U then a/o = ä/ö (dead key).
+// Mods are snapshotted and restored within this call so nothing can leak.
+static void send_swedish(uint16_t keycode) {
+    const uint8_t mods    = get_mods();
+    const bool    shifted = (mods | get_weak_mods() | get_oneshot_mods())
+                            & MOD_MASK_SHIFT;
+
+    clear_mods();
+    clear_weak_mods();
+    clear_oneshot_mods();
+
+    if (keycode == SE_AO) {
+        tap_code16(shifted ? S(A(KC_A)) : A(KC_A));
+    } else {
+        // The dead key must be sent without Shift
+        tap_code16(A(KC_U));
+        const uint16_t vowel = keycode == SE_AE ? KC_A : KC_O;
+        tap_code16(shifted ? S(vowel) : vowel);
+    }
+
+    set_mods(mods);
+    send_keyboard_report();
+}
+
+// Shift + Backspace sends Delete. Works for plain KC_BSPC and for the tap of
+// tap-hold Backspace keys like NAV_BSP.
+static bool process_shift_delete(uint16_t keycode, keyrecord_t *record) {
+    static bool delete_registered = false;
+
+    if (!record->event.pressed) {
+        if (delete_registered) {
+            unregister_code(KC_DEL);
+            delete_registered = false;
+            return false;
+        }
+        return true;
+    }
+
+    const bool    is_tap = keycode == KC_BSPC || record->tap.count > 0;
+    const uint8_t mods   = get_mods();
+    if (!is_tap || !(mods & MOD_MASK_SHIFT)) {
+        return true;
+    }
+
+    del_mods(MOD_MASK_SHIFT);
+    register_code(KC_DEL);
+    set_mods(mods);
+    delete_registered = true;
+    return false;
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     #ifdef CONSOLE_ENABLE
     uprintf("key:0x%04X, row:%u, col:%u, layer:%u, down:%s, mods:0x%02X, osm:0x%02X, count:%u\n",
@@ -189,8 +236,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         record->tap.count
     );
     #endif
-
-    mod_state = get_mods();
 
     update_swapper(&sw_win_active, KC_LGUI, KC_TAB, SW_WIN, keycode, record);
     update_swapper(&sw_app_active, KC_LGUI, KC_GRV, SW_APP, keycode, record);
@@ -207,32 +252,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     }
 
     switch (keycode) {
-        case KC_BSPC: {
-            if (record->event.pressed) {
-                // Detect the activation of either shift keys
-                if (mod_state & MOD_MASK_SHIFT) {
-                    // First temporarily canceling both shifts so that
-                    // shift isn't applied to the KC_DEL keycode
-                    del_mods(MOD_MASK_SHIFT);
-                    register_code(KC_DEL);
-                    // Update the boolean variable to reflect the status of KC_DEL
-                    delkey_registered = true;
-                    // Reapplying modifier state so that the held shift key(s)
-                    // still work even after having tapped the Backspace/Delete key.
-                    set_mods(mod_state);
-                    return false;
-                }
-            } else { // on release of KC_BSPC
-                     // In case KC_DEL is still being sent even after the release of KC_BSPC
-                if (delkey_registered) {
-                    unregister_code(KC_DEL);
-                    delkey_registered = false;
-                    return false;
-                }
-            }
-            // Let QMK process the KC_BSPC keycode as usual outside of shift
-            return true;
-        }
+        case KC_BSPC:
+        case NAV_BSP:
+        case CTL_BSP:
+        case RAI_BSP:
+            return process_shift_delete(keycode, record);
         // TODO could I merge these like the swe chars?
         case S_QUOTE:
             if (record->event.pressed) {
@@ -269,17 +293,10 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
             return false;
         case SE_AO:
-            if (record->event.pressed) {
-                tap_code16(A(KC_A));
-            }
-            return false;
         case SE_AE:
         case SE_OE:
             if (record->event.pressed) {
-                del_mods(MOD_MASK_SHIFT);
-                tap_code16(A(KC_U));
-                set_mods(mod_state);
-                tap_code16(keycode == SE_AE ? KC_A : KC_O);
+                send_swedish(keycode);
             }
             return false;
         case CAPS:
